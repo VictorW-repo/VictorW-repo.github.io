@@ -364,12 +364,12 @@
     .traction > div:nth-child(2) { border-right: 0; }
     .traction > div:nth-child(-n+2) { border-bottom: 1px solid var(--line-on-ink); }
   }
-  .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .products { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .product {
     --tint: var(--hot);
     position: relative;
     display: flex; flex-direction: column;
-    min-height: 440px;
+    min-height: 380px;
     padding: 26px;
     border-radius: 22px;
     border: 1px solid var(--line-on-ink);
@@ -636,6 +636,7 @@
       <span><small>Shipped</small>Pip</span>
       <span>PunchIQ</span>
       <span>Break The Loop</span>
+      <span>Reply Co</span>
     </div>
   </div>
 
@@ -684,7 +685,17 @@
       </dl>
 
       <div class="products">
-        <a class="product reveal" style="--tint:#7db4ff" href="http://hipip.app" target="_blank" rel="noopener">
+        <a class="product reveal" style="--tint:#8b7bff" href="https://thereplyco.com" target="_blank" rel="noopener">
+          <div class="top">
+            <img src="assets/replyco.svg" alt="Reply Co icon" width="76" height="76">
+            <span class="tag mono">Web · B2B AI</span>
+          </div>
+          <h3>Reply Co</h3>
+          <p>AI that answers every Google review for property managers, in their brand voice. It reads each review for sentiment and urgency, writes a personal reply, and sends sensitive ones to a human first.</p>
+          <div class="foot mono"><span>thereplyco.com</span><span class="go">→</span></div>
+        </a>
+
+        <a class="product reveal" style="--tint:#7db4ff; --d:.08s" href="http://hipip.app" target="_blank" rel="noopener">
           <div class="top">
             <img src="assets/pip.png" alt="Pip icon" width="76" height="76">
             <span class="tag mono">macOS · AI companion</span>
@@ -694,7 +705,7 @@
           <div class="foot mono"><span>hipip.app</span><span class="go">→</span></div>
         </a>
 
-        <a class="product reveal" style="--tint:#f2eee5; --d:.08s" href="https://apps.apple.com/us/app/punchiq/id6757319624" target="_blank" rel="noopener">
+        <a class="product reveal" style="--tint:#f2eee5" href="https://apps.apple.com/us/app/punchiq/id6757319624" target="_blank" rel="noopener">
           <div class="top">
             <img src="assets/punchiq.jpg" alt="PunchIQ icon" width="76" height="76">
             <span class="tag mono">iOS · Computer vision</span>
@@ -704,7 +715,7 @@
           <div class="foot mono"><span><b>4.8★</b> App Store</span><span class="go">→</span></div>
         </a>
 
-        <a class="product reveal" style="--tint:#ff9a3d; --d:.16s" href="https://apps.apple.com/us/app/break-the-loop/id6760086205" target="_blank" rel="noopener">
+        <a class="product reveal" style="--tint:#ff9a3d; --d:.08s" href="https://apps.apple.com/us/app/break-the-loop/id6760086205" target="_blank" rel="noopener">
           <div class="top">
             <img src="assets/breaktheloop.jpg" alt="Break The Loop icon" width="76" height="76">
             <span class="tag mono">iOS · Habit recovery</span>
@@ -857,6 +868,8 @@
       k: 'sixtyfour yc y ycombinator combinator backed funding raised venture startup founding founder engineer agents agent email inbox outreach sales gtm workflows campaigns 0→1 0-1 zero one launch fast speed weeks early stage' },
     { t: '~1,000 users and $5K profit, $0 marketing', d: 'Solo-built apps: thousands of downloads in 4 months, all organic.', href: '#products',
       k: 'revenue profit money paying customers subscription mobile apps ios app store solo indie founder traction users downloads growth organic marketing distribution bootstrapped 0→1 0-1 zero one consumer monetize monetized' },
+    { t: 'Reply Co — AI replies to every Google review', d: 'B2B product for property managers: reads each review, writes an on-brand reply, escalates the sensitive ones.', href: '#products',
+      k: 'reply replyco reply-co reviews review google reputation property managers management real estate rentals apartments b2b saas business ai agents agent llm writing sentiment automation small business web thereplyco' },
     { t: 'Pip — an AI buddy for your Mac', d: 'Sees your screen, talks you through it, and points at exactly where to click.', href: '#products',
       k: 'pip mac macos desktop ai companion buddy assistant screen voice agent agents product consumer multimodal vision hipip computer use' },
     { t: 'PunchIQ — AI boxing coach', d: 'Video analysis of stance, form and footwork. 4.8★ on the App Store.', href: '#products',
