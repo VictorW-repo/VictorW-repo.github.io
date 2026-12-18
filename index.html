@@ -417,7 +417,29 @@
     transition: background .25s, color .25s, border-color .25s, transform .25s;
   }
   .product:hover .go { background: var(--tint); border-color: var(--tint); color: var(--ink); transform: rotate(-45deg); }
+  /* The lead product spans the row, with its result as a big number */
+  .product.feature { grid-column: 1 / -1; min-height: 0; }
+  .feature-body {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px 56px; align-items: end;
+    margin-top: auto; padding-top: 48px;
+  }
+  .feature-body h3 { margin-top: 0; padding-top: 0; }
+  .feature-body p { max-width: 34em; }
+  .win { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; text-align: right; }
+  .win .n {
+    font-family: var(--serif); font-weight: 400;
+    font-size: clamp(64px, 8vw, 120px);
+    line-height: .85; letter-spacing: -.03em;
+    color: var(--paper);
+  }
+  .win .mono { color: var(--muted-on-ink); font-size: 12px; max-width: 16em; }
   @media (max-width: 960px) { .products { grid-template-columns: 1fr; } .product { min-height: 0; } }
+  @media (max-width: 640px) {
+    .feature-body { grid-template-columns: 1fr; padding-top: 40px; }
+    .win { align-items: flex-start; text-align: left; padding-top: 20px; border-top: 1px solid var(--line-on-ink); }
+    .win .n { font-size: 72px; }
+  }
 
   /* Experience */
   .roles { border-top: 1px solid var(--ink); }
@@ -448,7 +470,8 @@
   .role:hover h3 { color: var(--hot); }
   .role h3 a { text-decoration: none; }
   .role .title { margin-top: 10px; color: var(--muted); font-size: 16px; }
-  .role .title span { color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 2px 9px; margin-left: 8px; font-size: 11px; vertical-align: 2px; }
+  .role .title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+  .role .title span { white-space: nowrap; color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 2px 9px; font-size: 11px; }
   .yc-line {
     display: inline-flex; align-items: center; gap: 9px;
     margin-top: 16px; padding: 6px 14px 6px 6px;
@@ -536,13 +559,22 @@
     .yc-line .yc-mark { flex: none; }
     .hero-cta .btn { flex: 1 1 auto; justify-content: center; }
     .foot-bar { flex-direction: column; }
+    /* Headshot sits beside the intro instead of alone on its own row */
+    .avatar { float: left; width: 60px; height: 60px; margin: 5px 16px 8px 2px; }
+    .hero-cta { clear: both; }
+    /* Comfortable thumb targets */
+    .pill { min-height: 40px; }
+    .chip { padding: 9px 14px; }
+    .mail { padding-block: 8px; }
+    .foot-bar a { display: inline-block; padding-block: 10px; }
   }
   @media (max-width: 420px) {
     .traction > div { padding: 18px 16px 16px; }
     .traction dt { font-size: 30px; }
     .product { padding: 20px; }
-    .product .top { gap: 12px; }
-    .product .tag { font-size: 10px; letter-spacing: .04em; white-space: nowrap; padding: 5px 9px; }
+    .product .top { gap: 12px; align-items: center; }
+    .product img { width: 64px; height: 64px; border-radius: 15px; }
+    .product .tag { font-size: 11px; letter-spacing: .03em; white-space: nowrap; padding: 5px 10px; }
   }
 
   /* Reveal on scroll */
@@ -636,7 +668,6 @@
       <span><small>Shipped</small>gr0w</span>
       <span>PunchIQ</span>
       <span>Break The Loop</span>
-      <span>Reply Co</span>
     </div>
   </div>
 
@@ -685,24 +716,19 @@
       </dl>
 
       <div class="products">
-        <a class="product reveal" style="--tint:#8b7bff" href="https://thereplyco.com" target="_blank" rel="noopener">
-          <div class="top">
-            <img src="assets/replyco.svg" alt="Reply Co icon" width="76" height="76">
-            <span class="tag mono">Web · B2B AI</span>
-          </div>
-          <h3>Reply Co</h3>
-          <p>AI that answers every Google review for property managers, in their brand voice. It reads each review for sentiment and urgency, writes a personal reply, and sends sensitive ones to a human first.</p>
-          <div class="foot mono"><span>thereplyco.com</span><span class="go">→</span></div>
-        </a>
-
-        <a class="product reveal" style="--tint:#d8f36a; --d:.08s" href="https://gr0w.app" target="_blank" rel="noopener">
+        <a class="product feature reveal" style="--tint:#d8f36a" href="https://gr0w.app" target="_blank" rel="noopener">
           <div class="top">
             <img src="assets/gr0w.svg" alt="gr0w icon" width="76" height="76">
             <span class="tag mono">Web · AI video</span>
           </div>
-          <h3>gr0w</h3>
-          <p>Infinite content that grows your app. Paste an App Store link and gr0w makes the app’s TikToks and Reels and posts them every week, on autopilot. <strong>$10K in revenue in its first 6 weeks.</strong></p>
-          <div class="foot mono"><span><b>$10K</b> in 6 weeks · gr0w.app</span><span class="go">→</span></div>
+          <div class="feature-body">
+            <div>
+              <h3>gr0w</h3>
+              <p>Infinite content that grows your app. Paste an App Store link and gr0w makes the app’s TikToks and Reels and posts them every week, on autopilot.</p>
+            </div>
+            <div class="win"><span class="n">$10K</span><span class="mono">in revenue in its first 6 weeks</span></div>
+          </div>
+          <div class="foot mono"><span>gr0w.app</span><span class="go">→</span></div>
         </a>
 
         <a class="product reveal" style="--tint:#f2eee5" href="https://apps.apple.com/us/app/punchiq/id6757319624" target="_blank" rel="noopener">
@@ -866,8 +892,6 @@
       k: 'sixtyfour yc y ycombinator combinator backed funding raised venture startup founding founder engineer agents agent email inbox outreach sales gtm workflows campaigns 0→1 0-1 zero one launch fast speed weeks early stage' },
     { t: '~1,000 users and $5K profit, $0 marketing', d: 'Solo-built apps: thousands of downloads in 4 months, all organic.', href: '#products',
       k: 'revenue profit money paying customers subscription mobile apps ios app store solo indie founder traction users downloads growth organic marketing distribution bootstrapped 0→1 0-1 zero one consumer monetize monetized' },
-    { t: 'Reply Co — AI replies to every Google review', d: 'B2B product for property managers: reads each review, writes an on-brand reply, escalates the sensitive ones.', href: '#products',
-      k: 'reply replyco reply-co reviews review google reputation property managers management real estate rentals apartments b2b saas business ai agents agent llm writing sentiment automation small business web thereplyco' },
     { t: 'gr0w — $10K in revenue in 6 weeks', d: 'Makes and posts TikToks and Reels for apps, every week, on autopilot.', href: '#products',
       k: 'gr0w grow growth video videos tiktok reels shorts content marketing social media ugc slideshows apps founders ai generation automation web saas subscription revenue money paying customers traction launch weeks fast' },
     { t: 'PunchIQ — AI boxing coach', d: 'Video analysis of stance, form and footwork. 4.8★ on the App Store.', href: '#products',
